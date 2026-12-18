@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Ultimate Train Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="fatal">Your browser could not start WebGL. Please use a current version of Chrome, Edge, Firefox or Safari with hardware acceleration on.</div>
+
+  <!-- main menu -->
+  <section id="menu" class="screen">
+    <div class="menu-panel">
+      <p class="eyebrow">3D RAILWAY EXPERIENCE</p>
+      <h1>ULTIMATE<br><span>TRAIN SIMULATOR</span></h1>
+      <p id="menu-choice"></p>
+      <nav>
+        <button class="btn primary" data-action="play">▶ Play Game</button>
+        <button class="btn" data-action="trains">🚆 Select Train</button>
+        <button class="btn" data-action="maps">🗺️ Select Map</button>
+        <button class="btn" data-action="settings">⚙️ Settings</button>
+        <button class="btn" data-action="help">📖 Instructions</button>
+        <button class="btn sound-btn" data-action="sound">🔊 Sound On</button>
+      </nav>
+    </div>
+  </section>
+
+  <section id="trains" class="screen picker">
+    <header><button class="btn small" data-action="back">← Back</button><h2>Select Your Train</h2></header>
+    <div id="train-cards" class="cards"></div>
+    <button id="train-next" class="btn primary" data-action="trainNext">Done</button>
+  </section>
+
+  <section id="maps" class="screen picker">
+    <header><button class="btn small" data-action="back">← Back</button><h2>Select Your Route</h2></header>
+    <div id="map-cards" class="cards"></div>
+    <button id="map-next" class="btn primary" data-action="mapNext">Done</button>
+  </section>
+
+  <section id="settings" class="screen modal">
+    <div class="box">
+      <h2>Settings</h2>
+      <label>Graphics quality<select id="set-quality"><option value="low">Low (fastest)</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+      <label>Time of day<select id="set-time"><option value="day">Day</option><option value="sunset">Sunset</option><option value="night">Night</option><option value="cycle">Day / night cycle</option></select></label>
+      <label>Weather<select id="set-weather"><option value="dynamic">Dynamic</option><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="fog">Fog</option></select></label>
+      <label>Volume<input id="set-volume" type="range" min="0" max="100"></label>
+      <label>Driving hints<input id="set-hints" type="checkbox"></label>
+      <button class="btn sound-btn" data-action="sound">🔊 Sound On</button>
+      <button class="btn primary" data-action="back">Done</button>
+    </div>
+  </section>
+
+  <section id="help" class="screen modal">
+    <div class="box wide">
+      <h2>How to Drive</h2>
+      <div class="keys">
+        <div><kbd>W</kbd><kbd>↑</kbd><span>Accelerate (hold)</span></div>
+        <div><kbd>S</kbd><kbd>↓</kbd><span>Brake (hold)</span></div>
+        <div><kbd>A</kbd><kbd>←</kbd><span>Look / orbit left</span></div>
+        <div><kbd>D</kbd><kbd>→</kbd><span>Look / orbit right</span></div>
+        <div><kbd>Space</kbd><span>Emergency brake</span></div>
+        <div><kbd>H</kbd><span>Horn</span></div>
+        <div><kbd>C</kbd><span>Change camera</span></div>
+        <div><kbd>X</kbd><span>Reverser (when stopped)</span></div>
+        <div><kbd>R</kbd><span>Restart journey</span></div>
+        <div><kbd>P</kbd><span>Pause / resume</span></div>
+        <div><kbd>M</kbd><span>Sound on / off</span></div>
+      </div>
+      <ul>
+        <li><b>Mission:</b> call at all three stations. Stop within 25 m of the red STOP board.</li>
+        <li><b>Signals:</b> green go, yellow prepare to stop, red stop before it and wait. Passing red ends the game.</li>
+        <li><b>Speed limits:</b> shown on the dial (red tick). Speeding costs points and can derail you.</li>
+        <li><b>Obstacles:</b> sound the horn for cattle and cars. Stop for rockfalls.</li>
+        <li>On touch screens use the on-screen buttons and drag the view to look around.</li>
+      </ul>
+      <button class="btn primary" data-action="back">Got it</button>
+    </div>
+  </section>
+
+  <section id="loading" class="screen">
+    <div class="box">
+      <h2 id="load-title">Loading</h2>
+      <p id="load-sub"></p>
+      <div class="bar"><em id="load-bar"></em></div>
+      <p id="load-tip"></p>
+    </div>
+  </section>
+
+  <section id="play" class="screen"></section>
+
+  <section id="pause" class="screen modal">
+    <div class="box">
+      <h2>Paused</h2>
+      <button class="btn primary" data-action="resume">▶ Resume</button>
+      <button class="btn" data-action="restart">⟲ Restart</button>
+      <button class="btn" data-action="settings">⚙️ Settings</button>
+      <button class="btn" data-action="help">📖 Instructions</button>
+      <button class="btn sound-btn" data-action="sound">🔊 Sound On</button>
+      <button class="btn" data-action="menu">⌂ Main Menu</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen modal">
+    <div class="box wide">
+      <div id="result-stars"></div>
+      <h2 id="result-title"></h2>
+      <p id="result-reason"></p>
+      <div id="result-stats"></div>
+      <div class="row">
+        <button class="btn primary" data-action="restart">⟲ Drive Again</button>
+        <button class="btn" data-action="menu">⌂ Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- in-game HUD -->
+  <div id="hud">
+    <div id="top">
+      <div class="panel names"><b id="h-train"></b><small id="h-route"></small></div>
+      <div class="panel readout">
+        <div><small>SPEED</small><b id="h-speed">0</b></div>
+        <div><small>LIMIT</small><b id="h-limit">0</b></div>
+        <div><small>MAX</small><b id="h-max">0</b></div>
+        <div><small>DISTANCE</small><b id="h-dist">0.00 km</b></div>
+        <div><small>SCORE</small><b id="h-score">0</b></div>
+      </div>
+      <div class="buttons">
+        <button title="Pause (P)" data-action="pause">⏸</button>
+        <button title="Restart (R)" data-action="restart">⟲</button>
+        <button title="Sound (M)" id="h-sound" data-action="sound">🔊</button>
+        <button title="Camera (C)" data-action="camera">📷</button>
+      </div>
+    </div>
+    <div id="progress"><em></em></div>
+    <div id="message"></div>
+    <div id="hint"></div>
+    <div id="info" class="panel">
+      <div><small>CURRENT STATION</small><b id="h-station"></b></div>
+      <div><small>NEXT STOP</small><b id="h-next"></b></div>
+      <div class="sig"><small>SIGNAL</small><i id="h-signal"></i><b id="h-signal-dist"></b></div>
+      <div><small>DIRECTION</small><b id="h-dir"></b></div>
+      <div class="sub"><span id="h-clock"></span><span id="view-name"></span></div>
+    </div>
+    <div id="dash" class="panel">
+      <div class="meter accel"><i><em id="h-accel"></em></i><small>PWR</small></div>
+      <canvas id="speedo" width="220" height="220"></canvas>
+      <div class="meter brake"><i><em id="h-brake"></em></i><small>BRK</small></div>
+    </div>
+    <div id="touch">
+      <div class="pad left">
+        <button class="hold" data-hold="left">◀</button><button class="hold" data-hold="right">▶</button>
+        <button data-action="horn">📯<small>Horn</small></button><button data-action="reverse">⇅<small>Reverser</small></button>
+      </div>
+      <div class="pad right">
+        <button class="hold go" data-hold="up">▲<small>Power</small></button>
+        <button class="hold stop" data-hold="down">▼<small>Brake</small></button>
+        <button class="em" data-action="emergency">⛔<small>Emergency</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lib/jquery.min.js"></script>
+  <script src="js/lib/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/train.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
